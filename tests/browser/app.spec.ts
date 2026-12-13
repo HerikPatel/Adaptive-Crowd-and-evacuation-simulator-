@@ -13,6 +13,8 @@ test("controls, pause, dynamic closure, completion and reset", async ({
   await page.getByRole("button", { name: "Reset", exact: true }).click();
   await expect(page.locator("#status")).toHaveText("Ready");
   await expect(page.locator("#metric-remaining")).toHaveText("100");
+  // Compare reset frames with the same overlay settings.
+  await page.getByLabel("Show paths", { exact: true }).uncheck();
   const initial = await page
     .locator("canvas")
     .evaluate((c) => (c as HTMLCanvasElement).toDataURL());

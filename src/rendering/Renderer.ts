@@ -10,7 +10,7 @@ export interface RenderOptions {
 export class Renderer {
   private heatmap = new HeatmapRenderer();
   options: RenderOptions = {
-    paths: false,
+    paths: true,
     spatialHash: false,
     densityValues: false,
   };

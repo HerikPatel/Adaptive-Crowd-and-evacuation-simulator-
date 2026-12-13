@@ -42,9 +42,12 @@ export class Controls {
       this.configure(Number(document.querySelector<HTMLInputElement>("#population")!.value));
     });
     for (const [id, key] of [["paths", "paths"], ["hash", "spatialHash"], ["density", "densityValues"]] as const)
+    {
+      document.querySelector<HTMLInputElement>(`#${id}`)!.checked = options[key];
       document.querySelector(`#${id}`)!.addEventListener("change", (event) => {
         options[key] = (event.target as HTMLInputElement).checked;
       });
+    }
     document.querySelector("#start")!.addEventListener("click", () => experiment.resume());
     document.querySelector("#pause")!.addEventListener("click", () => experiment.pause());
     document.querySelector("#reset")!.addEventListener("click", () => experiment.restart());

@@ -79,6 +79,7 @@ canvas {
   height: auto;
 }
 .legend {
+  flex-wrap: wrap;
   padding: 18px;
   font-size: 11px;
   display: flex;
@@ -86,6 +87,24 @@ canvas {
   gap: 14px;
   color: #a4b5c4;
 }
+.help-tour {
+  max-width: 1500px;
+  margin: 0 auto 24px;
+  padding: 20px;
+  border: 1px solid #397567;
+  border-radius: 12px;
+  background: #102b2b;
+}
+.help-tour-heading, .help-tour-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.help-tour-heading { justify-content: space-between; }
+.help-tour h2 { font-size: 18px; margin: 10px 0; }
+.help-tour p { color: #c4d8dc; max-width: 85ch; line-height: 1.6; }
+.help-tour-actions span { color: #a4b5c4; font-size: 12px; }
 .legend span:first-child {
   color: #c6e4ff;
 }
